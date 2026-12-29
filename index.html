@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aria Iqhsan Ajie Pangestu | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-gray: #cbd5e1;          /* Abu-abu utama (selaras & tidak terlalu gelap/silau) */
+      --bg-gray-soft: #e2e8f0;     /* Abu terang untuk permukaan */
+      --surface: #f8fafc;          /* Putih keabuan untuk kartu */
+      --ink: #0f172a;              /* Slate gelap untuk teks utama */
+      --muted: #475569;            /* Abu tua untuk teks sekunder */
+      --accent: #2563eb;           /* Biru selaras referensi */
+      --accent-soft: #dbeafe;
+      --folder-dark: #1e293b;      /* Warna folder kontras */
+      --line: rgba(15, 23, 42, 0.12);
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-gray);
+      /* Pola garis kontur / topografi selaras referensi */
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 35%, rgba(30, 41, 59, 0.12), transparent 40%),
+        repeating-radial-gradient(circle at 75% 80%, rgba(15, 23, 42, 0.05) 0, rgba(15, 23, 42, 0.05) 1px, transparent 1px, transparent 26px);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* Floating Pill Navbar + Mascot (referensi video) */
+    .nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 90;
+      display: flex;
+      justify-content: center;
+      padding: 0 14px;
+    }
+
+    .pill-nav {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--folder-dark);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .pill-mascot {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      color: var(--folder-dark);
+      width: 34px;
+      height: 24px;
+      border-radius: 12px 12px 6px 6px;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      box-shadow: 0 6px 14px rgba(15,23,42,0.18);
+      border: 1px solid var(--line);
+    }
+
+    .pill-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .pill-nav a:hover, .pill-nav a.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero p { color: var(--muted); max-width: 580px; margin-bottom: 24px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+    .btn-dark { background: var(--folder-dark); color: #fff; }
+    .btn-dark:hover { background: #0f172a; transform: translateY(-2px); }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar {
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--bg-gray-soft);
+      border: 4px solid var(--accent);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: var(--folder-dark);
+      font-size: 3rem;
+    }
+
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      background: var(--bg-gray-soft);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    section { padding: 62px 0; }
+
+    .sec-head { margin-bottom: 28px; }
+    .sec-head .tag {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .sec-head h2 { font-size: 1.9rem; margin-top: 4px; }
+
+    /* Education & Experience 2-column */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+    }
+
+    .item {
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .item:last-child { border-bottom: none; padding-bottom: 0; }
+    .item-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .item-title { font-weight: 700; color: var(--ink); }
+    .item-time {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .item-sub { font-size: 0.88rem; color: var(--muted); margin: 3px 0 6px; }
+    .item ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+
+    /* Folder Cards & Tabbed Portfolio (referensi video) */
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-bottom: 34px;
+    }
+
+    .folder-card {
+      position: relative;
+      background: var(--folder-dark);
+      color: #fff;
+      border-radius: 0 18px 18px 18px;
+      padding: 24px;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: var(--shadow);
+    }
+
+    .folder-card::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 0;
+      width: 110px;
+      height: 16px;
+      background: var(--folder-dark);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .folder-card:hover { transform: translateY(-4px); background: #0f172a; }
+    .folder-num { font-size: 2rem; font-weight: 700; color: #93c5fd; font-family: 'Space Grotesk', sans-serif; }
+    .folder-sub { color: #cbd5e1; font-size: 0.88rem; }
+
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .p-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(15,23,42,0.06);
+    }
+
+    .p-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* Scattered Polaroid Gallery (referensi video) */
+    .polaroid-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      padding: 18px 0;
+    }
+
+    .polaroid {
+      width: 220px;
+      background: #fff;
+      padding: 10px 10px 26px;
+      border-radius: 4px;
+      box-shadow: 0 14px 28px rgba(15,23,42,0.16);
+      transition: 0.25s;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-4deg); }
+    .polaroid:nth-child(2) { transform: rotate(3deg); }
+    .polaroid:nth-child(3) { transform: rotate(-2deg); }
+    .polaroid:nth-child(4) { transform: rotate(4deg); }
+    .polaroid:hover { transform: rotate(0deg) scale(1.04); z-index: 5; }
+
+    .polaroid-thumb {
+      height: 140px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, #334155, #1e293b);
+      color: #93c5fd;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .polaroid p { font-size: 0.84rem; font-weight: 600; color: var(--ink); text-align: center; }
+
+    /* Contact & Comments */
+    .form-box input, .form-box textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-gray-soft);
+      color: var(--ink);
+      font-family: inherit;
+      margin-bottom: 12px;
+    }
+
+    .comment-item {
+      background: var(--bg-gray-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .actions, .item-top { justify-content: center; }
+      .pill-nav a { padding: 7px 11px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-wrap">
+    <nav class="pill-nav">
+      <div class="pill-mascot"><i class="fa-solid fa-compass-drafting"></i></div>
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div>
+        <div class="eyebrow"><i class="fa-solid fa-ruler-combined"></i> DPIB • Drafter • 3D Designer</div>
+        <h1>Aria Iqhsan <span>Ajie Pangestu</span></h1>
+        <p>
+          Lulusan SMKN 5 Surakarta jurusan Desain Permodelan dan Informasi Bangunan (DPIB). Berpengalaman menyusun <em>Shop Drawing</em>, <em>As-Built Drawing</em>, desain 3D bangunan & interior, serta pengawasan lapangan.
+        </p>
+        <div class="actions">
+          <a href="https://wa.me/6282328530643" target="_blank" class="btn btn-primary">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+          <a href="mailto:aria.iqhsan05@gmail.com" class="btn btn-dark">
+            <i class="fa-regular fa-envelope"></i> Email
+          </a>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar">
+          <!-- Ganti dengan <img src="foto.jpg" alt="Aria Iqhsan"> jika file foto sudah di-upload -->
+          <i class="fa-solid fa-user-helmet-safety"></i>
+        </div>
+        <h3>Aria Iqhsan A. P.</h3>
+        <p style="font-size:0.86rem; color:var(--muted);">Permata Pamulang, Kec. Setu, Tangsel</p>
+        <div class="chips">
+          <span class="chip">AutoCAD</span>
+          <span class="chip">SketchUp</span>
+          <span class="chip">Lumion</span>
+          <span class="chip">MS Office</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Experience -->
+    <section id="about">
+      <div class="sec-head">
+        <div class="tag">About</div>
+        <h2>Pendidikan & Pengalaman</h2>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3 style="margin-bottom:8px;"><i class="fa-solid fa-graduation-cap" style="color:var(--accent);"></i> Pendidikan</h3>
+          <div class="item">
+            <div class="item-top">
+              <span class="item-title">SMK Negeri 5 Surakarta</span>
+              <span class="item-time">2018 – 2021</span>
+            </div>
+            <div class="item-sub">DPIB (Desain Permodelan dan Informasi Bangunan)</div>
+          </div>
+          <h3 style="margin:20px 0 6px;"><i class="fa-solid fa-location-dot" style="color:var(--accent);"></i> Kontak Langsung</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">+62 823 2853 0643 • aria.iqhsan05@gmail.com</p>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:8px;"><i class="fa-solid fa-briefcase" style="color:var(--accent);"></i> Riwayat Kerja</h3>
+          <div class="item">
+            <div class="item-top">
+              <span class="item-title">PT. Catur Griya Naradipa (CGN)</span>
+              <span class="item-time">Jun 2025 – Sep 2026</span>
+            </div>
+            <div class="item-sub">Drafter • Tangerang</div>
+            <ul>
+              <li>Shop & As-Built Drawing Trans Hotel Jakarta (Lobby GF, Lt 2, 3, 5, Toilet).</li>
+              <li>Shop Drawing Squis Tower Lt 2 & marking finishing dinding.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <div class="item-top">
+              <span class="item-title">Asri Cipta Solusindo</span>
+              <span class="item-time">Jul 2024 – Mei 2025</span>
+            </div>
+            <div class="item-sub">Drafter & 3D • Tangerang</div>
+            <ul>
+              <li>Pabrik Gudang Arlisco, Ruko Maggiore, Ritzone BSD, Kubikal Panel.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <div class="item-top">
+              <span class="item-title">Noir Living Interior</span>
+              <span class="item-time">Mei – Jun 2024</span>
+            </div>
+            <div class="item-sub">Pelaksana & Pengawas • Bintaro / Tangerang</div>
+          </div>
+          <div class="item">
+            <div class="item-top">
+              <span class="item-title">PT. Baraka Karta Jaya</span>
+              <span class="item-time">Mar 2022 – Apr 2024</span>
+            </div>
+            <div class="item-sub">Drafter • Tangerang</div>
+          </div>
+          <div class="item">
+            <div class="item-top">
+              <span class="item-title">Putera Kurnia Tangguh (PKT)</span>
+              <span class="item-time">Feb – Mar 2022</span>
+            </div>
+            <div class="item-sub">Drafter • Bekasi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Folders & Tabs -->
+    <section id="portfolio">
+      <div class="sec-head">
+        <div class="tag">Portfolio</div>
+        <h2>Arsip Proyek & Dokumentasi</h2>
+      </div>
+
+      <div class="folder-grid">
+        <div class="folder-card" onclick="switchTab('shop')">
+          <div class="folder-num">04+</div>
+          <div style="font-weight:700; margin-top:4px;">Shop & As-Built Drawing</div>
+          <div class="folder-sub">Hotel, gedung, pabrik & rumah</div>
+        </div>
+        <div class="folder-card" onclick="switchTab('3d')">
+          <div class="folder-num">05+</div>
+          <div style="font-weight:700; margin-top:4px;">3D & Interior Design</div>
+          <div class="folder-sub">SketchUp, Lumion & freelance</div>
+        </div>
+        <div class="folder-card" onclick="switchTab('lapangan')">
+          <div class="folder-num">03+</div>
+          <div style="font-weight:700; margin-top:4px;">Survei & Pengawasan</div>
+          <div class="folder-sub">Marking, RAB & laporan progres</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="shop" onclick="switchTab('shop')">Shop & As-Built</button>
+        <button class="tab-btn" data-tab="3d" onclick="switchTab('3d')">3D & Interior</button>
+        <button class="tab-btn" data-tab="lapangan" onclick="switchTab('lapangan')">Survei & RAB</button>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioList"></div>
+
+      <!-- Polaroid showcase -->
+      <div class="polaroid-stage" style="margin-top:34px;">
+        <div class="polaroid"><div class="polaroid-thumb"><i class="fa-solid fa-hotel"></i></div><p>Trans Hotel Jakarta</p></div>
+        <div class="polaroid"><div class="polaroid-thumb"><i class="fa-solid fa-warehouse"></i></div><p>Gudang Arlisco</p></div>
+        <div class="polaroid"><div class="polaroid-thumb"><i class="fa-solid fa-house"></i></div><p>BA-House & Zhu-House</p></div>
+        <div class="polaroid"><div class="polaroid-thumb"><i class="fa-solid fa-mosque"></i></div><p>Masjid & Fasilitas</p></div>
+      </div>
+    </section>
+
+    <!-- Contact & Guestbook -->
+    <section id="contact">
+      <div class="sec-head">
+        <div class="tag">Contact</div>
+        <h2>Hubungi & Tinggalkan Catatan</h2>
+      </div>
+      <div class="grid-2">
+        <div class="panel form-box">
+          <h3 style="margin-bottom:12px;">Kirim Pesan</h3>
+          <form onsubmit="event.preventDefault(); alert('Pesan siap dikirim ke aria.iqhsan05@gmail.com'); this.reset();">
+            <input type="text" placeholder="Nama Anda" required />
+            <input type="email" placeholder="Email Anda" required />
+            <textarea rows="4" placeholder="Detail proyek atau undangan interview..." required></textarea>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Kirim Pesan</button>
+          </form>
+        </div>
+
+        <div class="panel form-box">
+          <h3 style="margin-bottom:12px;">Komentar / Testimoni</h3>
+          <div id="commentList">
+            <div class="comment-item"><strong>Tim Proyek CGN</strong> — Rapi dalam koordinasi shop drawing & marking lapangan.</div>
+          </div>
+          <input type="text" id="cName" placeholder="Nama" />
+          <input type="text" id="cText" placeholder="Tulis komentar..." />
+          <button type="button" class="btn btn-dark" onclick="addComment()">Tambah Komentar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Aria Iqhsan Ajie Pangestu • Portfolio GitHub Pages</div>
+  </footer>
+
+  <script>
+    const DATA = {
+      shop: [
+        { tag: 'CGN • 2025–2026', title: 'Trans Hotel Jakarta', desc: 'Shop & As-Built Drawing Lobby GF, Meeting Room Lt 2 & 5, Ballroom & Prefunction Lt 3, All Day Dining, Toilet.' },
+        { tag: 'CGN • 2025–2026', title: 'Squis Tower Lt 2', desc: 'Shop Drawing area Meeting Room & dukungan marking finishing dinding.' },
+        { tag: 'Asri Cipta • 2024–2025', title: 'Ritzone BSD & Maggiore', desc: 'Shop & As-Built Drawing rumah cluster serta instalasi listrik ruko Gading Serpong.' },
+        { tag: 'Barakaja • 2022–2024', title: 'Bedah Kawasan & Pesantren', desc: 'As-Built Drawing kawasan Jaksel & Pesantren Tahfiz Difabel Lebak Bulus.' }
+      ],
+      '3d': [
+        { tag: 'Asri Cipta', title: 'Gudang & Kubikal Panel 3D', desc: 'Desain 3D Gudang Arlisco, Gudang Workshop Tanah Dandang, Rumah Panggung, dan Kubikal Panel.' },
+        { tag: 'Barakaja', title: 'Fasilitas Publik 3D', desc: 'Desain 3D Puskesmas, MCK BAZNAS BAZIS, Rumah Tahfiz Cilincing, dan Kanopi.' },
+        { tag: 'Freelance', title: 'Interior Kantor, Kos & Hunian', desc: 'Desain interior kantor, kos-kosan Lt 1, BA-House, dan Zhu-House.' }
+      ],
+      lapangan: [
+        { tag: 'Noir Living', title: 'Pengawasan Interior', desc: 'Pelaksana & pengawas proyek interior perumahan dan apartemen area Bintaro.' },
+        { tag: 'PKT', title: 'Render & RAB Rumah Tinggal', desc: 'Detail pintu, layout denah, rendering, dan penyusunan RAB.' },
+        { tag: 'Barakaja', title: 'Laporan Progres Harian', desc: 'Survei lokasi, pengukuran, serta dokumentasi foto/video progres proyek.' }
+      ]
+    };
+
+    function switchTab(key) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === key));
+      const box = document.getElementById('portfolioList');
+      box.innerHTML = DATA[key].map(item => `
+        <article class="p-card">
+          <span class="p-badge">${item.tag}</span>
+          <h3 style="margin-bottom:6px;">${item.title}</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">${item.desc}</p>
+        </article>
+      `).join('');
+    }
+
+    function addComment() {
+      const name = document.getElementById('cName').value.trim();
+      const text = document.getElementById('cText').value.trim();
+      if (!name || !text) return;
+      const div = document.createElement('div');
+      div.className = 'comment-item';
+      div.innerHTML = `<strong>${name}</strong> — ${text}`;
+      document.getElementById('commentList').prepend(div);
+      document.getElementById('cName').value = '';
+      document.getElementById('cText').value = '';
+    }
+
+    switchTab('shop');
+  </script>
+</body>
+</html>
